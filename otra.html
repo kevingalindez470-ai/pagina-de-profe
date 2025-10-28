@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tutorial — Sistema Operativo</title>
+  <style>
+    body{font-family:Arial;line-height:1.5;margin:0;background:#f7f7f7;color:#222;padding-top:70px;}
+    h1,h2{color:#1a4be7;margin-top:0;}
+    .card{background:white;padding:20px;border-radius:10px;margin-bottom:18px;box-shadow:0 2px 5px rgba(0,0,0,.08)}
+    button{margin-top:8px;padding:6px 10px;border:1px solid #1a4be7;background:#1a4be7;color:white;border-radius:6px;cursor:pointer}
+    .ans{display:none;margin-top:8px;background:#eef2ff;padding:10px;border-radius:6px}
+    .concept{margin-top:6px;font-style:italic;color:#555}
+    select{padding:6px 10px;border-radius:6px;border:1px solid #1a4be7;}
+    .top-bar{
+      position:fixed;
+      top:0;
+      left:0;
+      width:100%;
+      background:white;
+      box-shadow:0 2px 5px rgba(0,0,0,.1);
+      padding:10px 20px;
+      z-index:1000;
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+  </style>
+  <script>
+    function toggle(id){
+      const el=document.getElementById(id);
+      el.style.display = el.style.display==="none" ? "block" : "none";
+    }
+
+    function showSection(sectionId){
+      const sections = document.querySelectorAll('.section');
+      sections.forEach(sec => sec.style.display = 'none');
+      document.getElementById(sectionId).style.display = 'block';
+      window.scrollTo({top: 0, behavior: 'smooth'});
+    }
+  </script>
+</head>
+<body>
+
+<div class="top-bar">
+  <h1 style="font-size:1.2em;margin:0;">Tutorial: Sistema Operativo</h1>
+  <label for="sections">Ir a sección:</label>
+  <select id="sections" onchange="showSection(this.value)">
+    <option value="intro">Introducción</option>
+    <option value="preguntas">Preguntas Interactivas</option>
+    <option value="config">Configuración Inicial</option>
+    <option value="atajos">Atajos de Teclado</option>
+    <option value="mantenimiento">Mantenimiento Intermedio</option>
+  </select>
+</div>
+
+<!-- SECCIÓN 1: INTRODUCCIÓN -->
+<div id="intro" class="section">
+  <div class="card">
+    <h2>1) ¿Qué es un Sistema Operativo?</h2>
+    <p>Un sistema operativo (SO) es el software principal que permite que la computadora funcione correctamente. Es responsable de administrar los recursos de hardware, ejecutar programas y ofrecer una interfaz amigable para el usuario. Sin un sistema operativo, los programas no podrían comunicarse con el hardware ni entre sí.</p>
+    <p>Los sistemas operativos modernos también se encargan de gestionar la memoria, controlar los procesos en ejecución, administrar dispositivos de entrada y salida, y garantizar la seguridad del sistema mediante permisos y accesos controlados. Además, facilitan la instalación de aplicaciones y el acceso a la red.</p>
+    <p>Entre los sistemas operativos más populares se encuentran Windows, macOS y Linux, cada uno con sus características particulares y formas de interacción con el usuario. Entender cómo funciona un SO es fundamental para cualquier persona que desee optimizar, configurar y mantener una computadora de manera eficiente.</p>
+  </div>
+
+  <div class="card">
+    <h2>2) Funciones básicas</h2>
+    <ul>
+      <li><b>Administra memoria</b>: decide qué programa usa qué parte de la RAM y evita conflictos entre procesos.</li>
+      <li><b>Controla procesos</b>: abre, pausa y cierra programas según la prioridad y el uso de recursos.</li>
+      <li><b>Gestiona archivos</b>: organiza, crea, mueve y borra carpetas y archivos para mantener el sistema ordenado.</li>
+      <li><b>Interfaz con el usuario</b>: proporciona escritorio, ventanas y menús para interactuar de manera sencilla con la computadora.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- SECCIÓN 2: PREGUNTAS INTERACTIVAS -->
+<div id="preguntas" class="section" style="display:none;">
+  <h2>Preguntas Interactivas</h2>
+
+  <div class="card">
+    <p><b>Pregunta 1:</b> ¿Cómo abrir el Administrador de tareas en Windows?</p>
+    <button onclick="toggle('a1')">Mostrar respuesta</button>
+    <div class="ans" id="a1">
+      Presiona <b>Ctrl + Shift + Esc</b> o clic derecho en la barra de tareas → "Administrador de tareas".
+      <div class="concept">El Administrador permite supervisar procesos activos, cerrar programas que no responden y analizar el rendimiento del sistema para mantenerlo estable y eficiente.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <p><b>Pregunta 2:</b> ¿Cómo ver el uso de memoria y CPU?</p>
+    <button onclick="toggle('a2')">Mostrar respuesta</button>
+    <div class="ans" id="a2">
+      En el Administrador de tareas, ve a la pestaña <b>Rendimiento</b>.
+      <div class="concept">Visualizar el uso de memoria y CPU ayuda a identificar programas que consumen muchos recursos, permitiendo optimizar el rendimiento general de la computadora.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <p><b>Pregunta 3:</b> ¿Cómo crear una carpeta desde el Explorador de archivos?</p>
+    <button onclick="toggle('a3')">Mostrar respuesta</button>
+    <div class="ans" id="a3">
+      Abre una carpeta → clic derecho → <b>Nuevo &gt; Carpeta</b> → escribe nombre.
+      <div class="concept">Organizar archivos en carpetas mejora la accesibilidad y orden de la información, haciendo más fácil encontrar documentos importantes rápidamente.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <p><b>Pregunta 4:</b> ¿Cómo desinstalar un programa en Windows?</p>
+    <button onclick="toggle('a4')">Mostrar respuesta</button>
+    <div class="ans" id="a4">
+      Inicio → Configuración → Aplicaciones → Aplicaciones instaladas → Selecciona → <b>Desinstalar</b>.
+      <div class="concept">Eliminar programas innecesarios libera espacio y mejora el rendimiento, evitando que aplicaciones obsoletas interfieran con el sistema.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <p><b>Pregunta 5:</b> ¿Cómo crear y administrar usuarios desde Windows sin Panel de Control?</p>
+    <button onclick="toggle('a5')">Mostrar respuesta</button>
+    <div class="ans" id="a5">
+      Abre PowerShell como administrador → <code>net user NombreUsuario Clave /add</code> → listar usuarios: <code>net user</code>.
+      <div class="concept">Gestionar cuentas permite establecer permisos individuales, mantener la seguridad y la privacidad de cada usuario dentro del sistema.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <p><b>Pregunta 6:</b> ¿Cómo comprobar el estado del disco?</p>
+    <button onclick="toggle('a6')">Mostrar respuesta</button>
+    <div class="ans" id="a6">
+      PowerShell admin → <code>chkdsk C: /f /r</code> → presiona Y → reinicia.
+      <div class="concept">Revisar el disco ayuda a detectar errores y sectores dañados, protegiendo los datos y previniendo fallos graves del sistema operativo.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <p><b>Pregunta 7:</b> ¿Cómo ver qué apps consumen más red?</p>
+    <button onclick="toggle('a7')">Mostrar respuesta</button>
+    <div class="ans" id="a7">
+      Administrador de tareas → Procesos → columna <b>Red</b> o pestaña Rendimiento.
+      <div class="concept">Saber qué programas consumen más ancho de banda permite optimizar la conexión y garantizar que aplicaciones críticas funcionen sin interrupciones.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <p><b>Pregunta 8:</b> ¿Cómo deshabilitar programas que inician automáticamente?</p>
+    <button onclick="toggle('a8')">Mostrar respuesta</button>
+    <div class="ans" id="a8">
+      Administrador de tareas → Inicio → selecciona programa → <b>Deshabilitar</b>.
+      <div class="concept">Evitar el inicio automático de programas innecesarios acelera el arranque del sistema y mejora su rendimiento diario.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <p><b>Pregunta 9:</b> ¿Cómo eliminar archivos temporales del sistema?</p>
+    <button onclick="toggle('a9')">Mostrar respuesta</button>
+    <div class="ans" id="a9">
+      Win + R → <b>cleanmgr</b> → disco → marcar Archivos temporales → Aceptar.
+      <div class="concept">Eliminar archivos temporales libera espacio y mantiene el sistema limpio, evitando lentitud y posibles errores de almacenamiento.</div>
+    </div>
+  </div>
+</div>
+
+<!-- SECCIÓN 3: CONFIGURACIÓN INICIAL -->
+<div id="config" class="section" style="display:none;">
+  <h2>Guía de Configuración Inicial de Windows</h2>
+
+  <div class="card">
+    <h2>Paso 1 — Configurar Red y Actualizaciones</h2>
+    <p>Conecta el equipo a Internet y activa las actualizaciones automáticas para mantener el sistema seguro y al día con mejoras y parches importantes.</p>
+    <ul>
+      <li>Inicio → Configuración → Windows Update → <b>Buscar actualizaciones</b>.</li>
+      <li>Activa <b>Descargar e instalar automáticamente</b>.</li>
+    </ul>
+    <div class="concept">Mantener Windows actualizado protege frente a vulnerabilidades y asegura que el equipo funcione con las últimas funciones y mejoras de seguridad.</div>
+  </div>
+
+  <div class="card">
+    <h2>Paso 2 — Crear y ajustar cuentas de usuario</h2>
+    <p>Crea cuentas separadas para cada persona y utiliza contraseñas seguras para proteger la información personal.</p>
+    <ul>
+      <li>Inicio → Configuración → Cuentas → <b>Familia y otros usuarios</b>.</li>
+      <li>Agregar usuario sin Microsoft si no deseas sincronización.</li>
+    </ul>
+    <div class="concept">Configurar cuentas permite controlar el acceso, asignar permisos y proteger la información de cada usuario, evitando accesos no autorizados.</div>
+  </div>
+
+  <div class="card">
+    <h2>Paso 3 — Configurar privacidad y permisos</h2>
+    <p>Controla qué aplicaciones acceden a cámara, micrófono, ubicación y otros elementos del sistema.</p>
+    <ul>
+      <li>Inicio → Configuración → Privacidad y seguridad.</li>
+      <li>Desactiva permisos que no necesitas.</li>
+    </ul>
+    <div class="concept">Gestionar permisos protege la privacidad y asegura que aplicaciones solo accedan a la información necesaria, evitando riesgos de seguridad.</div>
+  </div>
+
+  <div class="card">
+    <h2>Paso 4 — Ajustes de energía y rendimiento</h2>
+    <p>Optimiza el consumo de energía y ajusta el rendimiento según tus necesidades, evitando que el equipo se suspenda o ralentice durante el trabajo.</p>
+    <ul>
+      <li>Inicio → Configuración → Sistema → Energía y batería.</li>
+      <li>Elige plan de <b>Alto rendimiento</b> si trabajas con programas pesados.</li>
+    </ul>
+    <div class="concept">Ajustar el plan de energía ayuda a balancear duración de batería y velocidad del sistema, garantizando un rendimiento óptimo según las tareas realizadas.</div>
+  </div>
+
+  <div class="card">
+    <h2>Paso 5 — Configurar seguridad</h2>
+    <p>Activa herramientas de protección como Windows Defender y el cortafuegos para prevenir amenazas y mantener el sistema seguro.</p>
+    <ul>
+      <li>Asegura que Windows Defender esté activado.</li>
+      <li>Configura el cortafuegos: Inicio → Seguridad Windows → Firewall activado.</li>
+    </ul>
+    <div class="concept">Mantener la seguridad activa protege el equipo contra virus, malware y accesos no autorizados, asegurando la integridad de los datos.</div>
+  </div>
+</div>
+
+<!-- SECCIÓN 4: ATAJOS DE TECLADO -->
+<div id="atajos" class="section" style="display:none;">
+  <h2>Atajos de Teclado Útiles en Windows</h2>
+
+  <div class="card">
+    <h2>Atajos más usados</h2>
+    <ul>
+      <li><b>Win + E</b>: Abrir el Explorador de archivos</li>
+      <li><b>Alt + Tab</b>: Cambiar entre ventanas abiertas</li>
+      <li><b>Win + L</b>: Bloquear la sesión</li>
+      <li><b>Ctrl + Shift + Esc</b>: Abrir Administrador de tareas</li>
+      <li><b>Win + R</b>: Abrir cuadro Ejecutar</li>
+      <li><b>Ctrl + C / Ctrl + V</b>: Copiar y pegar</li>
+      <li><b>Win + D</b>: Mostrar escritorio</li>
+      <li><b>Win + I</b>: Abrir Configuración de Windows</li>
+      <li><b>Win + S</b>: Abrir búsqueda</li>
+      <li><b>Alt + F4</b>: Cerrar ventana activa</li>
+      <li><b>Ctrl + Z</b>: Deshacer acción</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <p><b>Pregunta 1:</b> ¿Qué combinación abre el Explorador de archivos rápidamente?</p>
+    <button onclick="toggle('k1')">Mostrar respuesta</button>
+    <div class="ans" id="k1">
+      Presiona <b>Win + E</b>.
+      <div class="concept">Abrir el Explorador de archivos permite acceder rápidamente a documentos, carpetas y unidades, mejorando la eficiencia al trabajar con archivos.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <p><b>Pregunta 2:</b> ¿Con qué atajo puedes cambiar entre aplicaciones abiertas?</p>
+    <button onclick="toggle('k2')">Mostrar respuesta</button>
+    <div class="ans" id="k2">
+      Presiona <b>Alt + Tab</b>.
+      <div class="concept">Cambiar entre ventanas facilita multitarea sin usar el mouse, ahorrando tiempo al alternar entre aplicaciones activas de forma rápida.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <p><b>Pregunta 3:</b> ¿Cuál es el atajo para bloquear la pantalla?</p>
+    <button onclick="toggle('k3')">Mostrar respuesta</button>
+    <div class="ans" id="k3">
+      Presiona <b>Win + L</b>.
+      <div class="concept">Bloquear la pantalla protege la información cuando te alejas del equipo, evitando accesos no autorizados y manteniendo la privacidad.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <p><b>Pregunta 4:</b> ¿Cómo abres el Administrador de tareas sin usar el mouse?</p>
+    <button onclick="toggle('k4')">Mostrar respuesta</button>
+    <div class="ans" id="k4">
+      Presiona <b>Ctrl + Shift + Esc</b>.
+      <div class="concept">Acceder al Administrador rápidamente permite supervisar el uso de recursos y cerrar programas que no responden, mejorando la estabilidad del sistema.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <p><b>Pregunta 5:</b> ¿Qué atajo permite mostrar rápidamente el escritorio?</p>
+    <button onclick="toggle('k5')">Mostrar respuesta</button>
+    <div class="ans" id="k5">
+      Presiona <b>Win + D</b>.
+      <div class="concept">Mostrar el escritorio de forma inmediata ayuda a acceder a archivos o accesos directos sin cerrar aplicaciones, optimizando la productividad.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <p><b>Pregunta 6:</b> ¿Qué atajo abre la Configuración de Windows?</p>
+    <button onclick="toggle('k6')">Mostrar respuesta</button>
+    <div class="ans" id="k6">
+      Presiona <b>Win + I</b>.
+      <div class="concept">Abrir Configuración permite ajustar opciones del sistema, como privacidad, actualizaciones y cuentas, de manera rápida y eficiente.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <p><b>Pregunta 7:</b> ¿Cómo abrir la búsqueda de Windows rápidamente?</p>
+    <button onclick="toggle('k7')">Mostrar respuesta</button>
+    <div class="ans" id="k7">
+      Presiona <b>Win + S</b>.
+      <div class="concept">Acceder a búsqueda rápida permite localizar programas, documentos o configuraciones sin navegar manualmente por menús.</div>
+    </div>
+  </div>
+</div>
+
+<!-- SECCIÓN 5: NUEVA SECCIÓN — MANTENIMIENTO INTERMEDIO (PASO A PASO MÁS COMPLEJO) -->
+<div id="mantenimiento" class="section" style="display:none;">
+  <h2>Mantenimiento Intermedio del Sistema (Nivel Décimo)</h2>
+
+  <div class="card">
+    <p><b>Pregunta 1:</b> ¿Cómo revisar y cambiar la configuración de privacidad de las aplicaciones paso a paso?</p>
+    <button onclick="toggle('m1')">Mostrar respuesta</button>
+    <div class="ans" id="m1">
+      1. Presiona <b>Win + I</b> para abrir Configuración.<br>
+      2. Haz clic en <b>Privacidad y seguridad</b>.<br>
+      3. En el panel izquierdo, selecciona <b>Cámara</b>.<br>
+      4. Activa o desactiva el acceso a la cámara por aplicación.<br>
+      5. Repite el proceso con <b>Micrófono</b> y <b>Ubicación</b>.<br>
+      <div class="concept">Controlar permisos de aplicaciones asegura la privacidad y evita que programas accedan a datos sin tu consentimiento.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <p><b>Pregunta 2:</b> ¿Cómo revisar rendimiento y uso de memoria de manera detallada?</p>
+    <button onclick="toggle('m2')">Mostrar respuesta</button>
+    <div class="ans" id="m2">
+      1. Presiona <b>Ctrl + Shift + Esc</b> para abrir Administrador de tareas.<br>
+      2. Ve a la pestaña <b>Rendimiento</b>.<br>
+      3. Haz clic en <b>Memoria</b> para ver el uso detallado de RAM.<br>
+      4. Haz clic en <b>CPU</b> para revisar núcleos y procesos más activos.<br>
+      5. Identifica programas que consumen muchos recursos y decide si cerrarlos.<br>
+      <div class="concept">Analizar uso de memoria y CPU ayuda a optimizar el rendimiento y prevenir que la computadora se vuelva lenta.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <p><b>Pregunta 3:</b> ¿Cómo configurar opciones avanzadas de energía y suspensión?</p>
+    <button onclick="toggle('m3')">Mostrar respuesta</button>
+    <div class="ans" id="m3">
+      1. Presiona <b>Win + I</b> → Sistema → Energía y batería.<br>
+      2. Haz clic en <b>Configuración adicional de energía</b>.<br>
+      3. Selecciona el plan de energía activo → <b>Cambiar configuración del plan</b>.<br>
+      4. Haz clic en <b>Cambiar la configuración avanzada de energía</b>.<br>
+      5. Ajusta opciones de suspensión, pantalla y batería según tus necesidades.<br>
+      <div class="concept">Configurar energía avanzada permite balancear rendimiento y duración de batería, optimizando el uso del sistema.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <p><b>Pregunta 4:</b> ¿Cómo gestionar programas de inicio avanzadamente?</p>
+    <button onclick="toggle('m4')">Mostrar respuesta</button>
+    <div class="ans" id="m4">
+      1. Ctrl + Shift + Esc → pestaña <b>Inicio</b>.<br>
+      2. Ordena los programas por <b>Impacto de inicio</b>.<br>
+      3. Selecciona programas que no necesitas al arrancar → <b>Deshabilitar</b>.<br>
+      4. Reinicia para aplicar cambios y verifica el arranque.<br>
+      <div class="concept">Controlar programas de inicio acelera el arranque y previene sobrecarga de recursos desde el inicio del sistema.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <p><b>Pregunta 5:</b> ¿Cómo usar el Liberador de espacio y limpiar archivos temporales?</p>
+    <button onclick="toggle('m5')">Mostrar respuesta</button>
+    <div class="ans" id="m5">
+      1. Win + S → escribe <b>Liberador de espacio</b> → abre la herramienta.<br>
+      2. Selecciona la unidad principal (C:) → Aceptar.<br>
+      3. Marca todas las opciones de archivos a eliminar (temporales, caché, miniaturas).<br>
+      4. Haz clic en <b>Limpiar archivos del sistema</b> para liberar espacio adicional.<br>
+      <div class="concept">Eliminar archivos innecesarios mejora velocidad y evita que se acumulen datos que puedan afectar al sistema.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <p><b>Pregunta 6:</b> ¿Cómo configurar copias de seguridad paso a paso?</p>
+    <button onclick="toggle('m6')">Mostrar respuesta</button>
+    <div class="ans" id="m6">
+      1. Win + I → Actualización y seguridad → <b>Copia de seguridad</b>.<br>
+      2. Selecciona <b>Agregar unidad</b> para elegir dispositivo externo.<br>
+      3. Haz clic en <b>Más opciones</b> → Configurar frecuencia y carpetas a respaldar.<br>
+      4. Ejecuta la primera copia y verifica que se complete.<br>
+      <div class="concept">Configurar respaldos protege tus datos ante fallos o accidentes, asegurando que la información importante esté siempre segura.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <p><b>Pregunta 7:</b> ¿Cómo activar y revisar el estado del firewall y antivirus?</p>
+    <button onclick="toggle('m7')">Mostrar respuesta</button>
+    <div class="ans" id="m7">
+      1. Win + I → Privacidad y seguridad → <b>Seguridad de Windows</b>.<br>
+      2. Haz clic en <b>Firewall y protección de red</b> → verifica que esté activo.<br>
+      3. Haz clic en <b>Protección contra virus y amenazas</b> → verifica estado y actualizaciones.<br>
+      <div class="concept">Mantener firewall y antivirus activos previene ataques y garantiza un entorno seguro para trabajar con la computadora.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <p><b>Pregunta 8:</b> ¿Cómo usar el Visor de eventos para identificar errores del sistema?</p>
+    <button onclick="toggle('m8')">Mostrar respuesta</button>
+    <div class="ans" id="m8">
+      1. Win + S → escribe <b>Visor de eventos</b> → abre la aplicación.<br>
+      2. Expande <b>Registros de Windows</b> → <b>Aplicación y Sistema</b>.<br>
+      3. Revisa errores y advertencias recientes.<br>
+      4. Haz doble clic en un evento para ver detalles y posibles soluciones.<br>
+      <div class="concept">El Visor de eventos permite diagnosticar problemas del sistema y anticipar fallos antes de que afecten gravemente al equipo.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <p><b>Pregunta 9:</b> ¿Cómo verificar y reparar errores de disco usando CHKDSK?</p>
+    <button onclick="toggle('m9')">Mostrar respuesta</button>
+    <div class="ans" id="m9">
+      1. Win + S → escribe <b>cmd</b> → Ejecutar como administrador.<br>
+      2. Escribe <b>chkdsk C: /f /r</b> → Enter.<br>
+      3. Presiona Y para programar la revisión al reiniciar.<br>
+      4. Reinicia el equipo y espera a que finalice la verificación.<br>
+      <div class="concept">CHKDSK detecta y corrige errores en el disco duro, protegiendo los datos y previniendo fallos graves del sistema.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <p><b>Pregunta 10:</b> ¿Cómo revisar y configurar las unidades de almacenamiento y particiones?</p>
+    <button onclick="toggle('m10')">Mostrar respuesta</button>
+    <div class="ans" id="m10">
+      1. Win + X → selecciona <b>Administración de discos</b>.<br>
+      2. Observa todas las unidades y particiones disponibles.<br>
+      3. Haz clic derecho sobre una unidad para cambiar letra, formatear o reducir volumen.<br>
+      4. Aplica cambios con cuidado para no perder información.<br>
+      <div class="concept">Gestionar las unidades y particiones permite organizar el almacenamiento y mantener la información de manera segura y eficiente.</div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
+
+
